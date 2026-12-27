@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: BetterPetJournal
+## Notes: Replaces the pet and mount journals' lists with grids of animated models, a full-size viewer and filters.
+## Version: 0.2.0
+## IconTexture: Interface\Icons\INV_ArfusPet_Classic
+## SavedVariables: BetterPetJournalDB
+
+Filters.lua
+Pets.lua
+Mounts.lua
+Model.lua
+Card.lua
+Card.xml
+Detail.lua
+Journal.lua
+Main.lua

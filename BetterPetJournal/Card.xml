@@ -1,0 +1,63 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<Button name="BetterPetJournalCardTemplate" inherits="BackdropTemplate" mixin="BetterPetJournalCardMixin" virtual="true">
+		<Layers>
+			<Layer level="BACKGROUND">
+				<!-- The default journal's backdrop, cropped to leave out its corner ornaments. -->
+				<Texture parentKey="Background" file="Interface\PetBattles\MountJournal-BG">
+					<Anchors>
+						<Anchor point="TOPLEFT" x="3" y="-3"/>
+						<Anchor point="BOTTOMRIGHT" x="-3" y="3"/>
+					</Anchors>
+					<TexCoords left="0.12" right="0.66" top="0.3" bottom="0.9"/>
+				</Texture>
+			</Layer>
+		</Layers>
+		<Frames>
+			<ModelScene parentKey="Scene" inherits="NonInteractableWrappedAndUnwrappedModelScene">
+				<Anchors>
+					<Anchor point="TOPLEFT" x="4" y="-4"/>
+					<Anchor point="BOTTOMRIGHT" x="-4" y="26"/>
+				</Anchors>
+			</ModelScene>
+			<Frame parentKey="Overlay" setAllPoints="true">
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture parentKey="NameBackground">
+							<Size y="23"/>
+							<Anchors>
+								<Anchor point="BOTTOMLEFT" x="4" y="4"/>
+								<Anchor point="BOTTOMRIGHT" x="-4" y="4"/>
+							</Anchors>
+							<Color r="0" g="0" b="0" a="0.6"/>
+						</Texture>
+					</Layer>
+					<Layer level="OVERLAY">
+						<FontString parentKey="Name" inherits="GameFontNormal" wordwrap="false">
+							<Anchors>
+								<Anchor point="LEFT" relativeKey="$parent.NameBackground" x="4" y="0"/>
+								<Anchor point="RIGHT" relativeKey="$parent.NameBackground" x="-4" y="0"/>
+							</Anchors>
+						</FontString>
+						<Texture parentKey="Favorite" atlas="PetJournal-FavoritesIcon" useAtlasSize="true" hidden="true">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="3" y="-3"/>
+							</Anchors>
+						</Texture>
+						<FontString parentKey="New" inherits="GameFontHighlight" text="NEW_CAPS" hidden="true">
+							<Anchors>
+								<Anchor point="TOPRIGHT" x="-9" y="-9"/>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+		</Frames>
+		<Scripts>
+			<OnLoad method="OnLoad"/>
+			<OnEnter method="OnEnter"/>
+			<OnLeave method="OnLeave"/>
+			<OnClick method="OnClick"/>
+			<OnDragStart method="OnDragStart"/>
+		</Scripts>
+	</Button>
+</Ui>
